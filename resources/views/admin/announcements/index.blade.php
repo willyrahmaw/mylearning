@@ -159,7 +159,7 @@
                     <x-textarea
                         name="content_text"
                         label="Isi Pengumuman"
-                        placeholder="Tuliskan isi pengumuman lengkap (mendukung formula KaTeX, notasi kimia, dan aksara Jawa)..."
+                        placeholder="Tuliskan isi pengumuman lengkap (mendukung rumus matematika, notasi kimia, dan aksara Jawa)..."
                         :rows="4"
                         :required="true"
                     />

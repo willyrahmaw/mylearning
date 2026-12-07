@@ -60,8 +60,8 @@
     $contextMeta = match ($effectiveContext) {
         'mathematics' => [
             'studio_label' => 'Studio Konten Pembelajaran — Matematika & Kalkulus',
-            'placeholder' => 'Ketik penjelasan materi atau rumus LaTeX Matematika seperti \(\int_a^b f(x)\,dx\) di sini...',
-            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Formula Matematika & Kalkulus KaTeX)',
+            'placeholder' => 'Ketik penjelasan materi atau rumus Matematika seperti \(\int_a^b f(x)\,dx\) di sini...',
+            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Rumus Matematika & Kalkulus)',
         ],
         'physics' => [
             'studio_label' => 'Studio Konten Pembelajaran — Fisika & Besaran SI',
@@ -69,14 +69,14 @@
             'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Persamaan Fisika & Satuan SI)',
         ],
         'chemistry' => [
-            'studio_label' => 'Studio Konten Pembelajaran — Kimia & Stoikiometri (mhchem)',
+            'studio_label' => 'Studio Konten Pembelajaran — Kimia & Stoikiometri',
             'placeholder' => 'Ketik penjelasan materi, rumus senyawa \(\ce{H2SO4}\), atau persamaan reaksi kimia di sini...',
-            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Notasi Senyawa & Reaksi Kimia mhchem)',
+            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Notasi Senyawa & Reaksi Kimia)',
         ],
         'javanese' => [
             'studio_label' => 'Studio Konten Pembelajaran — Bahasa & Sastra Jawa (Hanacaraka)',
-            'placeholder' => 'Ketik materi wacan Bahasa Jawa atau Aksara Jawa Unicode ꧋ꦲꦤꦕꦫꦏ꧉ di sini...',
-            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Aksara Jawa Unicode Noto Sans Javanese)',
+            'placeholder' => 'Ketik materi wacan Bahasa Jawa atau Aksara Jawa ꧋ꦲꦤꦕꦫꦏ꧉ di sini...',
+            'preview_label' => 'PRATINJAU INTERAKTIF SISWA (Aksara Jawa & Unggah-Ungguh Basa)',
         ],
         default => [
             'studio_label' => 'Studio Konten Pembelajaran Terpadu',
@@ -210,12 +210,12 @@
             @endif
             @if (in_array('chemistry', $allowedTypes, true))
                 <button type="button" class="content-editor__palette-tab {{ $activePalette === 'chemistry' ? 'content-editor__palette-tab--active' : '' }}" data-palette-tab="chemistry">
-                    Palet Reaksi Kimia & Senyawa (mhchem)
+                    Palet Reaksi Kimia &amp; Senyawa
                 </button>
             @endif
             @if (in_array('javanese', $allowedTypes, true))
                 <button type="button" class="content-editor__palette-tab {{ $activePalette === 'javanese' ? 'content-editor__palette-tab--active' : '' }}" data-palette-tab="javanese">
-                    Papan Ketik Aksara Jawa (Unicode Hanacaraka)
+                    Papan Ketik Aksara Jawa (Hanacaraka)
                 </button>
             @endif
         </div>

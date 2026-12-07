@@ -25,12 +25,12 @@
 
         {{-- TAB 1: CAPAIAN 4 MAPEL INTI --}}
         <div data-tab-panel="curriculum" class="tabs__panel {{ request('tab', 'curriculum') === 'curriculum' ? 'tabs__panel--active' : '' }}">
-            <x-section title="Capaian 4 Mata Pelajaran Inti (Learning Content Engine)" subtitle="Perbandingan jumlah kursus, modul pembelajaran, bank soal, nilai rata-rata, dan tingkat ketuntasan kurikulum.">
+            <x-section title="Capaian 4 Mata Pelajaran Inti" subtitle="Perbandingan jumlah kursus, modul pembelajaran, bank soal, nilai rata-rata, dan tingkat ketuntasan kurikulum.">
                 <div class="admin-engine-grid">
                     <div class="admin-engine-card admin-engine-card--mathematics">
                         <div class="admin-engine-card__top">
                             <span class="admin-engine-card__eyebrow">Matematika Lanjut</span>
-                            <x-badge variant="primary">KaTeX</x-badge>
+                            <x-badge variant="primary">Formula &amp; Grafik</x-badge>
                         </div>
                         <div class="admin-engine-card__title">Kalkulus &amp; Aljabar</div>
                         <div class="admin-engine-card__desc">Persamaan limit, turunan, integral &amp; aljabar matriks.</div>
@@ -48,7 +48,7 @@
                     <div class="admin-engine-card admin-engine-card--chemistry">
                         <div class="admin-engine-card__top">
                             <span class="admin-engine-card__eyebrow">Kimia Stoikiometri</span>
-                            <x-badge variant="warning">mhchem</x-badge>
+                            <x-badge variant="warning">Reaksi Kimia</x-badge>
                         </div>
                         <div class="admin-engine-card__title">Reaksi &amp; Mol</div>
                         <div class="admin-engine-card__desc">Persamaan reaksi setara, muatan ion, dan rumus molekul.</div>
@@ -57,14 +57,14 @@
                     <div class="admin-engine-card admin-engine-card--javanese">
                         <div class="admin-engine-card__top">
                             <span class="admin-engine-card__eyebrow">Bahasa &amp; Sastra Jawa</span>
-                            <x-badge variant="success">Unicode</x-badge>
+                            <x-badge variant="success">Aksara Jawa</x-badge>
                         </div>
                         <div class="admin-engine-card__title jv-text" lang="jv">꧋ꦲꦤꦕꦫꦏ</div>
                         <div class="admin-engine-card__desc">Sandhangan, pasangan, murda, swara &amp; unggah-ungguh basa.</div>
                     </div>
                 </div>
 
-                <x-data-table :headers="['Kode & Mata Pelajaran', 'Rumpun Engine', 'Kursus / Materi', 'Bank Soal', 'Rata-rata Nilai', 'Ketuntasan Belajar']">
+                <x-data-table :headers="['Kode & Mata Pelajaran', 'Bidang Studi', 'Kursus / Materi', 'Bank Soal', 'Rata-rata Nilai', 'Ketuntasan Belajar']">
                     @foreach ($subject_performance as $item)
                         @php
                             $badgeVariant = match($item['subject']->subject_type) {
@@ -172,7 +172,7 @@
                                 <span class="font-semibold text-text text-base">Kurikulum & Mata Pelajaran</span>
                                 <x-badge variant="info">4 Rumpun</x-badge>
                             </div>
-                            <p class="text-small text-muted">Atur preset formula Matematika, Fisika, Kimia, dan aksara Unicode Jawa.</p>
+                            <p class="text-small text-muted">Atur kurikulum dan materi Matematika, Fisika, Kimia, serta Bahasa &amp; Aksara Jawa.</p>
                         </div>
                         <x-button :href="route('admin.subjects.index')" variant="secondary" size="sm" icon="arrow-right">
                             Kelola Mata Pelajaran

@@ -105,7 +105,7 @@
         {{-- TAB 2: PENUGASAN GURU PENGAMPU --}}
         <div data-tab-panel="teachers" class="tabs__panel {{ request('tab') === 'teachers' ? 'tabs__panel--active' : '' }}">
             <x-section title="Penugasan Guru / Mentor Pengampu Mata Pelajaran" subtitle="Otomatis menyinkronkan hak akses pengelolaan modul materi, bank soal, dan evaluasi siswa untuk kelas terkait.">
-                <x-data-table :headers="['Mata Pelajaran & Kode', 'Rumpun Engine', 'Rombongan Belajar / Kelas', 'Guru Pengampu', 'Aksi']">
+                <x-data-table :headers="['Mata Pelajaran & Kode', 'Bidang Studi', 'Rombongan Belajar / Kelas', 'Guru Pengampu', 'Aksi']">
                     @forelse ($teacherSubjects as $ts)
                         @php
                             $badgeVariant = match($ts->subject?->subject_type) {

@@ -1,8 +1,8 @@
-<x-app-shell title="Mata Pelajaran & Learning Engine" :breadcrumbs="[['label' => 'Administrator', 'url' => route('admin.dashboard')], ['label' => 'Mata Pelajaran']]">
+<x-app-shell title="Mata Pelajaran & Kurikulum" :breadcrumbs="[['label' => 'Administrator', 'url' => route('admin.dashboard')], ['label' => 'Mata Pelajaran']]">
     <x-page-header
-        eyebrow="KURIKULUM & LEARNING CONTENT ENGINE"
+        eyebrow="KURIKULUM & BIDANG STUDI"
         title="Mata Pelajaran Terintegrasi"
-        description="Kelola kurikulum mata pelajaran Matematika, Fisika, Kimia, dan Bahasa Jawa beserta preset formula, simbol sains, dan aksara Unicode."
+        description="Kelola kurikulum mata pelajaran Matematika, Fisika, Kimia, dan Bahasa Jawa beserta dukungan rumus ilmiah, simbol sains, dan aksara Jawa."
     >
         <x-slot:actions>
             <x-button type="button" variant="primary" icon="plus" data-modal-open="modal-create-subject">
@@ -14,9 +14,9 @@
     @if (isset($stats))
         <x-stat-strip :items="[
             ['label' => 'Total Mata Pelajaran', 'value' => $stats['total'], 'meta' => 'Kurikulum terdaftar di platform'],
-            ['label' => 'Matematika & Fisika', 'value' => $stats['math_physics'], 'meta' => 'KaTeX Kalkulus & Satuan SI'],
-            ['label' => 'Kimia Stoikiometri', 'value' => $stats['chemistry'], 'meta' => 'Formula mhchem & Reaksi'],
-            ['label' => 'Bahasa & Aksara Jawa', 'value' => $stats['javanese'], 'meta' => 'Unicode Hanacaraka & Krama'],
+            ['label' => 'Matematika & Fisika', 'value' => $stats['math_physics'], 'meta' => 'Kalkulus, Aljabar & Satuan SI'],
+            ['label' => 'Kimia Stoikiometri', 'value' => $stats['chemistry'], 'meta' => 'Notasi Senyawa & Reaksi Kimia'],
+            ['label' => 'Bahasa & Aksara Jawa', 'value' => $stats['javanese'], 'meta' => 'Aksara Hanacaraka & Krama'],
         ]" />
     @endif
 
@@ -25,7 +25,7 @@
             :headers="[
                 ['label' => 'Kode', 'sortable' => 'code'],
                 ['label' => 'Nama Mata Pelajaran', 'sortable' => 'name'],
-                ['label' => 'Preset Engine', 'sortable' => 'subject_type'],
+                ['label' => 'Bidang Studi', 'sortable' => 'subject_type'],
                 'Jenjang',
                 'Kursus & Bank Soal',
                 'Status',
@@ -37,12 +37,12 @@
                 <x-filter-bar :action="route('admin.subjects.index')" searchPlaceholder="Cari kode atau nama mata pelajaran...">
                     <x-select
                         name="subject_type"
-                        placeholder="Semua Rumpun Engine"
+                        placeholder="Semua Bidang Studi"
                         :options="[
-                            'mathematics' => 'Matematika (KaTeX)',
-                            'physics' => 'Fisika (KaTeX & SI)',
-                            'chemistry' => 'Kimia (mhchem)',
-                            'javanese' => 'Bahasa Jawa (Unicode)',
+                            'mathematics' => 'Matematika & Kalkulus',
+                            'physics' => 'Fisika & Satuan SI',
+                            'chemistry' => 'Kimia & Reaksi',
+                            'javanese' => 'Bahasa & Aksara Jawa',
                             'general' => 'Umum',
                         ]"
                         :selected="request('subject_type')"
@@ -155,12 +155,12 @@
                 <x-input name="name" label="Nama Mata Pelajaran" placeholder="Contoh: Kimia Stoikiometri SMA" :required="true" />
                 <x-select
                     name="subject_type"
-                    label="Mode Learning Content Engine"
+                    label="Bidang Studi & Format Materi"
                     :options="[
-                        'mathematics' => 'Matematika (KaTeX Kalkulus & Matriks)',
+                        'mathematics' => 'Matematika (Rumus Kalkulus & Matriks)',
                         'physics' => 'Fisika (Rumus Vektor & Satuan SI)',
-                        'chemistry' => 'Kimia (mhchem Reaksi & Senyawa)',
-                        'javanese' => 'Bahasa Jawa (Unicode Hanacaraka & Krama)',
+                        'chemistry' => 'Kimia (Persamaan Reaksi & Senyawa)',
+                        'javanese' => 'Bahasa Jawa (Aksara Hanacaraka & Krama)',
                         'general' => 'Umum',
                     ]"
                     :required="true"
@@ -198,12 +198,12 @@
                 <x-input name="name" label="Nama Mata Pelajaran" :required="true" />
                 <x-select
                     name="subject_type"
-                    label="Mode Learning Content Engine"
+                    label="Bidang Studi & Format Materi"
                     :options="[
-                        'mathematics' => 'Matematika (KaTeX Kalkulus & Matriks)',
+                        'mathematics' => 'Matematika (Rumus Kalkulus & Matriks)',
                         'physics' => 'Fisika (Rumus Vektor & Satuan SI)',
-                        'chemistry' => 'Kimia (mhchem Reaksi & Senyawa)',
-                        'javanese' => 'Bahasa Jawa (Unicode Hanacaraka & Krama)',
+                        'chemistry' => 'Kimia (Persamaan Reaksi & Senyawa)',
+                        'javanese' => 'Bahasa Jawa (Aksara Hanacaraka & Krama)',
                         'general' => 'Umum',
                     ]"
                     :required="true"

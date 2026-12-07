@@ -6,7 +6,7 @@
     $subjectType = $course->subject?->subject_type ?? 'general';
     $subjectExamples = match ($subjectType) {
         'mathematics' => [
-            'desc' => 'Susun materi interaktif berbasis blok untuk Matematika & Kalkulus lengkap dengan rumus KaTeX, video YouTube & modul latihan.',
+            'desc' => 'Susun materi interaktif untuk Matematika & Kalkulus lengkap dengan rumus ilmiah, video YouTube & modul latihan.',
             'title_placeholder' => 'Contoh: 1.2 Turunan Fungsi Trigonometri & Aturan Rantai',
             'obj_placeholder' => 'Siswa dapat menentukan turunan fungsi komposisi dengan aturan rantai...',
         ],
@@ -16,12 +16,12 @@
             'obj_placeholder' => 'Siswa dapat menganalisis resultan gaya dan percepatan benda pada bidang miring...',
         ],
         'chemistry' => [
-            'desc' => 'Susun materi interaktif berbasis blok untuk Kimia & Stoikiometri lengkap dengan persamaan reaksi mhchem, video & modul.',
+            'desc' => 'Susun materi interaktif untuk Kimia & Stoikiometri lengkap dengan persamaan reaksi kimia, video & modul.',
             'title_placeholder' => 'Contoh: 1.2 Persamaan Reaksi Redoks & Stoikiometri Larutan',
             'obj_placeholder' => 'Siswa dapat menyetarakan reaksi redoks dan menghitung konsentrasi molar...',
         ],
         'javanese' => [
-            'desc' => 'Susun materi interaktif berbasis blok untuk Bahasa & Sastra Jawa lengkap dengan Aksara Jawa Unicode, unggah-ungguh & modul.',
+            'desc' => 'Susun materi interaktif untuk Bahasa & Sastra Jawa lengkap dengan Aksara Jawa, unggah-ungguh & modul.',
             'title_placeholder' => 'Contoh: 1.2 Sandhangan Swara, Panyigeg Wanda & Unggah-Ungguh Basa',
             'obj_placeholder' => 'Siswa dapat menulis dan membaca kalimat beraksara Jawa dengan sandhangan lengkap...',
         ],

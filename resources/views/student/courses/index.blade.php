@@ -3,7 +3,7 @@
     <x-page-header
         :eyebrow="'JELAJAH KURSUS • ' . strtoupper(auth()->user()->educationLevelLabel())"
         :title="'Eksplorasi Pembelajaran ' . auth()->user()->educationLevelLabel()"
-        description="Pelajari materi terstruktur sesuai jenjang Anda dengan modul interaktif, formula KaTeX, simulasi ilmiah, dan naskah aksara Jawa."
+        description="Pelajari materi terstruktur sesuai jenjang Anda dengan modul interaktif, rumus ilmiah, video pembelajaran, dan naskah aksara Jawa."
     >
         <x-slot:actions>
             <x-badge variant="primary">LMS {{ auth()->user()->educationLevelLabel() }}</x-badge>

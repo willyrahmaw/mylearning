@@ -330,7 +330,7 @@
                 </div>
                 <div class="student-quick-card__body">
                     <h4 class="student-quick-card__title">Pustaka Rumus Cepat</h4>
-                    <p class="student-quick-card__desc">Ringkasan formula Matematika, Fisika, Kimia, serta Unicode Aksara Jawa terintegrasi.</p>
+                    <p class="student-quick-card__desc">Ringkasan rumus Matematika, Fisika, Kimia, serta Aksara Jawa terintegrasi.</p>
                 </div>
                 <div class="student-quick-card__footer">
                     <span class="student-quick-card__meta">

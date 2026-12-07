@@ -133,12 +133,12 @@
 
         {{-- TAB 2: PERFORMA 4 RUMPUN MATA PELAJARAN --}}
         <div data-tab-panel="subjects" class="tabs__panel {{ request('tab') === 'subjects' ? 'tabs__panel--active' : '' }}">
-            <x-section title="Capaian 4 Rumpun Mata Pelajaran (Learning Content Engine)" subtitle="Komparasi terintegrasi kurikulum Matematika, Fisika, Kimia, dan Bahasa Jawa.">
+            <x-section title="Capaian 4 Rumpun Mata Pelajaran" subtitle="Komparasi terintegrasi kurikulum Matematika, Fisika, Kimia, dan Bahasa Jawa.">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     <div class="surface-panel flex flex-col gap-1">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-caption text-muted font-semibold uppercase">Matematika</span>
-                            <x-badge variant="primary">KaTeX Ready</x-badge>
+                            <x-badge variant="primary">Formula &amp; Grafik</x-badge>
                         </div>
                         <div class="text-h3 font-bold text-text">Kalkulus & Aljabar</div>
                         <div class="text-caption text-muted">Mendukung pecahan, matriks, limit, turunan & integral.</div>
@@ -156,7 +156,7 @@
                     <div class="surface-panel flex flex-col gap-1">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-caption text-muted font-semibold uppercase">Kimia</span>
-                            <x-badge variant="warning">mhchem Ready</x-badge>
+                            <x-badge variant="warning">Reaksi Kimia</x-badge>
                         </div>
                         <div class="text-h3 font-bold text-text">Stoikiometri & Reaksi</div>
                         <div class="text-caption text-muted">Penulisan rumus molekul, ion muatan, dan reaksi kimia seimbang.</div>
@@ -165,14 +165,14 @@
                     <div class="surface-panel flex flex-col gap-1">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-caption text-muted font-semibold uppercase">Bahasa Jawa</span>
-                            <x-badge variant="success">Unicode Aksara</x-badge>
+                            <x-badge variant="success">Aksara Jawa</x-badge>
                         </div>
                         <div class="text-h3 font-bold text-text">꧋ꦲꦤꦕꦫꦏ</div>
                         <div class="text-caption text-muted">Sandhangan, pasangan, murda, swara & tingkatan basa krama.</div>
                     </div>
                 </div>
 
-                <x-data-table :headers="['Mata Pelajaran & Kode', 'Rumpun Engine', 'Kursus & Modul', 'Bank Soal', 'Rata-rata Nilai', 'Ketuntasan Belajar']">
+                <x-data-table :headers="['Mata Pelajaran & Kode', 'Bidang Studi', 'Kursus & Modul', 'Bank Soal', 'Rata-rata Nilai', 'Ketuntasan Belajar']">
                     @forelse ($subjectPerformance as $item)
                         <tr>
                             <td>

@@ -1,10 +1,10 @@
 @php
     $assignmentSubjectType = $assignment->course?->subject?->subject_type ?? (auth()->user()?->primarySubjectType() ?? 'mathematics');
     $feedbackLabel = match ($assignmentSubjectType) {
-        'mathematics' => 'Feedback & Pembahasan Guru (Mendukung LaTeX Matematika)',
+        'mathematics' => 'Feedback & Pembahasan Guru (Mendukung Rumus Matematika)',
         'physics' => 'Feedback & Pembahasan Guru (Mendukung Rumus Fisika & Satuan SI)',
-        'chemistry' => 'Feedback & Pembahasan Guru (Mendukung Persamaan Reaksi mhchem)',
-        'javanese' => 'Feedback & Pembahasan Guru (Mendukung Aksara Jawa Unicode)',
+        'chemistry' => 'Feedback & Pembahasan Guru (Mendukung Persamaan Reaksi Kimia)',
+        'javanese' => 'Feedback & Pembahasan Guru (Mendukung Aksara Jawa)',
         default => 'Feedback & Pembahasan Guru',
     };
     $feedbackPlaceholder = match ($assignmentSubjectType) {

@@ -5,7 +5,7 @@
     ['label' => 'Pratinjau Layar Siswa'],
 ]">
     <x-alert variant="info" title="Mode Pratinjau Tampilan Siswa (Student Reading View)">
-        Halaman ini menampilkan materi, formula KaTeX/mhchem, Aksara Jawa Unicode, dan video YouTube persis sebagaimana terlihat oleh siswa Kelas {{ $course->schoolClass?->name }}.
+        Halaman ini menampilkan materi, rumus ilmiah, notasi kimia, Aksara Jawa, dan video YouTube persis sebagaimana terlihat oleh siswa Kelas {{ $course->schoolClass?->name }}.
     </x-alert>
 
     <div class="mt-4">
