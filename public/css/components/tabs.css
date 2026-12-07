@@ -1,0 +1,52 @@
+/* Tabs Component (Section 4.7 AGENTS.md) */
+.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-2);
+}
+
+.tabs__trigger {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.tabs__trigger:hover {
+    color: var(--text);
+    background-color: var(--primary-50);
+}
+
+.tabs__trigger--active {
+    background-color: var(--primary-600);
+    color: var(--surface);
+}
+
+.tabs__panel {
+    display: none;
+}
+
+.tabs__panel--active {
+    display: block;
+}
+
+@media print {
+    .tabs__list {
+        display: none !important;
+    }
+    .tabs__panel {
+        display: block !important;
+        margin-bottom: var(--space-8);
+    }
+}

@@ -1,0 +1,38 @@
+/* SweetAlert2 Theme Override (Section 4.9 AGENTS.md) */
+.swal2-popup {
+    font-family: var(--font-sans) !important;
+    border-radius: var(--radius-xl) !important;
+    background-color: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-md) !important;
+    padding: var(--space-6) !important;
+}
+
+.swal2-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: var(--text) !important;
+}
+
+.swal2-html-container {
+    font-size: 14px !important;
+    color: var(--text-muted) !important;
+}
+
+.swal2-confirm {
+    background-color: var(--primary-600) !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    padding: var(--space-2) var(--space-4) !important;
+}
+
+.swal2-cancel {
+    background-color: var(--canvas) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    padding: var(--space-2) var(--space-4) !important;
+}
+

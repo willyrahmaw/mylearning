@@ -1,0 +1,476 @@
+/* Certificate Stylesheet — Digital LMS Credential */
+:root {
+    --cert-gold: #D97706;
+    --cert-gold-light: #FEF3C7;
+    --cert-navy: #0F172A;
+    --cert-blue: #1E40AF;
+}
+
+.certificate-body {
+    background-color: #F1F5F9;
+    min-height: 100vh;
+    padding: var(--space-8) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.certificate-toolbar {
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.certificate-sheet {
+    width: 100%;
+    max-width: 960px;
+    background-color: #FFFFFF;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    border: 12px solid var(--primary-950);
+    padding: var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .certificate-sheet {
+        padding: var(--space-12);
+    }
+}
+
+.certificate-inner-frame {
+    border: 2px solid #BFDBFE;
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    background: radial-gradient(circle at 50% 50%, #FFFFFF 60%, #F8FAFC 100%);
+    position: relative;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .certificate-inner-frame {
+        padding: var(--space-10) var(--space-12);
+    }
+}
+
+/* Watermark Ornaments */
+.certificate-watermark {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background-color: var(--primary-50);
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: 0;
+}
+
+.certificate-watermark--br {
+    right: -80px;
+    bottom: -80px;
+}
+
+.certificate-watermark--tl {
+    left: -80px;
+    top: -80px;
+}
+
+/* Header */
+.certificate-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-950);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: -0.02em;
+}
+
+.certificate-institution {
+    text-align: left;
+}
+
+.certificate-institution__name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-950);
+    line-height: 1.2;
+}
+
+.certificate-institution__sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Titles */
+.certificate-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--primary-950);
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-1);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .certificate-title {
+        font-size: 42px;
+        line-height: 52px;
+    }
+}
+
+.certificate-subtitle {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-divider {
+    width: 96px;
+    height: 4px;
+    background-color: var(--primary-600);
+    margin: var(--space-6) auto;
+    border-radius: 9999px;
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-award-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Recipient */
+.certificate-recipient {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    line-height: 38px;
+    font-weight: 800;
+    color: var(--primary-950);
+    margin: var(--space-4) auto;
+    padding: var(--space-2) var(--space-8);
+    border-bottom: 2px solid var(--border);
+    display: inline-block;
+    min-width: 280px;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .certificate-recipient {
+        font-size: 38px;
+        line-height: 48px;
+        min-width: 380px;
+    }
+}
+
+.certificate-reason {
+    font-size: 14.5px;
+    line-height: 24px;
+    color: var(--text);
+    max-width: 640px;
+    margin: var(--space-2) auto var(--space-6);
+    position: relative;
+    z-index: 1;
+}
+
+/* Course Pill Card */
+.certificate-course-card {
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-6);
+    max-width: 580px;
+    margin: 0 auto var(--space-8);
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-course-card__subject {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary-700);
+    margin-bottom: var(--space-1);
+}
+
+.certificate-course-card__title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.certificate-course-card__grade {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: var(--space-1.5);
+}
+
+/* Signatures & Metadata */
+.certificate-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: flex-end;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .certificate-footer {
+        grid-template-columns: 1fr auto 1fr;
+    }
+}
+
+.certificate-credential {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.certificate-credential__number {
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2px 0;
+}
+
+/* Seal Stamp */
+.certificate-seal {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px dashed var(--primary-400);
+    background-color: var(--primary-50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0 auto;
+    color: var(--primary-700);
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--primary-200);
+}
+
+.certificate-seal__text {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary-900);
+    line-height: 1;
+}
+
+.certificate-signature {
+    text-align: right;
+}
+
+.certificate-signature__name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.certificate-signature__role {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.certificate-signature__status {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--success);
+    margin-top: var(--space-1);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Print Styles — Precision A4 Landscape (297mm x 210mm) */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: hidden !important;
+    }
+
+    .certificate-body {
+        width: 297mm !important;
+        height: 210mm !important;
+        padding: 6mm !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #FFFFFF !important;
+        box-sizing: border-box !important;
+    }
+
+    .no-print,
+    .certificate-toolbar {
+        display: none !important;
+    }
+
+    .certificate-sheet {
+        width: 285mm !important;
+        height: 198mm !important;
+        max-width: 285mm !important;
+        max-height: 198mm !important;
+        box-sizing: border-box !important;
+        padding: 8mm !important;
+        border: 7px solid #0F172A !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    .certificate-inner-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 5mm 10mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        border: 2px solid #93C5FD !important;
+        border-radius: 8px !important;
+    }
+
+    .certificate-header {
+        margin-bottom: 2mm !important;
+    }
+
+    .certificate-title {
+        font-size: 26pt !important;
+        line-height: 1.1 !important;
+        margin-top: 1mm !important;
+        margin-bottom: 1mm !important;
+    }
+
+    .certificate-subtitle {
+        font-size: 9pt !important;
+        letter-spacing: 0.12em !important;
+    }
+
+    .certificate-divider {
+        width: 55mm !important;
+        height: 3px !important;
+        margin: 2.5mm auto !important;
+    }
+
+    .certificate-award-text {
+        font-size: 10pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .certificate-recipient {
+        font-size: 23pt !important;
+        line-height: 1.2 !important;
+        margin: 2mm auto !important;
+        padding: 1mm 10mm !important;
+    }
+
+    .certificate-reason {
+        font-size: 9.5pt !important;
+        line-height: 1.35 !important;
+        max-width: 200mm !important;
+        margin: 1.5mm auto 2.5mm !important;
+    }
+
+    .certificate-course-card {
+        padding: 2.5mm 6mm !important;
+        max-width: 175mm !important;
+        margin: 0 auto 2.5mm !important;
+    }
+
+    .certificate-course-card__subject {
+        font-size: 8pt !important;
+        margin-bottom: 0.5mm !important;
+    }
+
+    .certificate-course-card__title {
+        font-size: 12.5pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .certificate-course-card__grade {
+        font-size: 9pt !important;
+        margin-top: 1mm !important;
+    }
+
+    .certificate-footer {
+        padding-top: 2.5mm !important;
+        margin-top: auto !important;
+    }
+
+    .certificate-seal {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}

@@ -1,0 +1,86 @@
+/* Badges, Chips & Avatar (Section 4.7 AGENTS.md) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge--primary {
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+}
+
+.badge--success {
+    background-color: var(--success-soft);
+    border: 1px solid #A7F3D0;
+    color: var(--success);
+}
+
+.badge--warning {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+}
+
+.badge--danger {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+}
+
+.badge--info {
+    background-color: var(--info-soft);
+    color: var(--info);
+}
+
+.badge--neutral {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+/* Grade Badge */
+.grade-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 32px;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Avatar */
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.avatar--sm {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+}
+
+.avatar--lg {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+}
+

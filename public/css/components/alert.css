@@ -1,0 +1,83 @@
+/* Alert, Empty State, Error State & Skeleton (Section 4.7 AGENTS.md) */
+.alert {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: var(--space-4);
+}
+
+.alert--info {
+    background-color: var(--info-soft);
+    border-color: var(--primary-200);
+    color: var(--primary-950);
+}
+
+.alert--success {
+    background-color: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.alert--warning {
+    background-color: var(--warning-soft);
+    border-color: var(--warning);
+    color: var(--text);
+}
+
+.alert--danger {
+    background-color: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.empty-state,
+.error-state {
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.empty-state__icon,
+.error-state__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-50);
+    color: var(--primary-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state__title,
+.error-state__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.empty-state__description,
+.error-state__description {
+    max-width: 440px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.skeleton {
+    background-color: var(--border);
+    border-radius: var(--radius-sm);
+    min-height: 20px;
+    width: 100%;
+}
+

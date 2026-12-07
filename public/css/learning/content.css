@@ -1,0 +1,207 @@
+/* Learning Content Engine Renderer (Section 4.2 & 14 AGENTS.md) */
+.learning-content {
+    max-width: var(--reading-max-width);
+    font-size: 16.5px;
+    line-height: 28px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.learning-content--full {
+    max-width: 100%;
+}
+
+.learning-content__heading {
+    color: var(--text);
+    font-weight: 700;
+    margin-top: var(--space-4);
+}
+
+.learning-content__heading--h2 {
+    font-size: 24px;
+    line-height: 32px;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.learning-content__heading--h3 {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.learning-content__paragraph {
+    font-size: 16.5px;
+    line-height: 28px;
+    color: var(--text);
+}
+
+.learning-content__list {
+    padding-left: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.learning-callout {
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--primary-200);
+    background-color: var(--primary-50);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.learning-callout--warning {
+    border-color: var(--warning);
+    background-color: var(--warning-soft);
+}
+
+.learning-callout--formula {
+    border-color: var(--info);
+    background-color: var(--info-soft);
+}
+
+.learning-callout--javanese {
+    border-color: var(--success);
+    background-color: var(--success-soft);
+}
+
+.learning-blockquote {
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    border-left: 4px solid var(--primary-600);
+    background-color: var(--canvas);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.learning-blockquote__text {
+    font-size: 16px;
+    line-height: 26px;
+    font-style: italic;
+    color: var(--text);
+}
+
+.learning-blockquote__cite {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.learning-link {
+    color: var(--primary-600);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.learning-link:hover {
+    color: var(--primary-700);
+}
+
+.learning-figure {
+    margin-block: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--surface);
+}
+
+.learning-figure__img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    background-color: var(--canvas);
+}
+
+.learning-figure__caption {
+    padding: var(--space-3) var(--space-4);
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.learning-code {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--primary-950);
+    color: var(--surface);
+    font-size: 13.5px;
+    line-height: 22px;
+    overflow-x: auto;
+}
+
+.learning-callout__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-700);
+}
+
+.learning-callout__body {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--text);
+}
+
+.learning-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.learning-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.learning-table th,
+.learning-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.learning-table th {
+    background-color: var(--canvas);
+    font-weight: 700;
+}
+
+/* YouTube Responsive Embed */
+.learning-video-embed {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-block: var(--space-4);
+}
+
+.learning-video-embed__ratio {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--primary-950);
+}
+
+.learning-video-embed__ratio iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.learning-video-embed__caption {
+    padding: var(--space-3) var(--space-4);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+

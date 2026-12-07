@@ -1,0 +1,710 @@
+/* Visual Curriculum Roadmap on Course Show */
+.curriculum-roadmap {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-top: var(--space-2);
+}
+
+.roadmap-step {
+    display: flex;
+    gap: var(--space-6);
+    position: relative;
+    padding-bottom: var(--space-10);
+}
+
+.roadmap-step:last-child {
+    padding-bottom: var(--space-2);
+}
+
+.roadmap-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 42px;
+    bottom: 4px;
+    width: 2px;
+    background-color: var(--border);
+}
+
+.roadmap-step--completed:not(:last-child)::after {
+    background-color: var(--success);
+}
+
+.roadmap-step__indicator {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    z-index: 2;
+    transition: all var(--motion-fast);
+}
+
+.roadmap-step--completed .roadmap-step__indicator {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: var(--surface);
+}
+
+.roadmap-step--in_progress .roadmap-step__indicator {
+    background-color: var(--primary-50);
+    border-color: var(--primary-600);
+    color: var(--primary-600);
+    box-shadow: 0 0 0 4px var(--primary-100);
+}
+
+.roadmap-step__icon {
+    width: 18px;
+    height: 18px;
+}
+
+.roadmap-step__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--border);
+}
+
+.roadmap-step__content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+}
+
+.roadmap-step__title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--text);
+    transition: color var(--motion-fast);
+}
+
+.roadmap-step__title:hover {
+    color: var(--primary-600);
+}
+
+/* Course Explore Hero Banner */
+.course-explore-hero {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+.lesson-viewer-layout,
+.lesson-viewer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .lesson-viewer-layout,
+    .lesson-viewer {
+        grid-template-columns: minmax(0, 1fr) 340px;
+    }
+}
+
+.lesson-viewer__main {
+    min-width: 0;
+}
+
+.lesson-viewer__aside {
+    min-width: 0;
+}
+
+.lesson-reader-card,
+.lesson-viewer__article {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.lesson-reader-card .learning-content,
+.lesson-viewer__article .learning-content {
+    max-width: 100%;
+}
+
+@media (max-width: 639.98px) {
+    .lesson-reader-card,
+    .lesson-viewer__article {
+        padding: var(--space-4);
+        border-radius: var(--radius-lg);
+    }
+}
+
+.lesson-reader-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.lesson-reader-card__objectives {
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.lesson-reader-card__footer {
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+/* Sticky Chapter & Lesson Outline Sidebar */
+.lesson-nav-sticky {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-4));
+    max-height: calc(100vh - var(--topbar-height) - var(--space-8));
+    overflow-y: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.lesson-nav__header {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.lesson-nav__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.lesson-nav__chapter {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding-block: var(--space-2);
+}
+
+.lesson-nav__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    line-height: 20px;
+    color: var(--text);
+    transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+}
+
+.lesson-nav__item:hover {
+    background-color: var(--primary-50);
+    border-color: var(--primary-200);
+}
+
+.lesson-nav__item--active {
+    background-color: var(--primary-50);
+    border-color: var(--primary-200);
+    color: var(--primary-700);
+    font-weight: 600;
+}
+
+.lesson-nav__item--completed {
+    color: var(--text);
+}
+
+.lesson-nav__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--text-muted);
+}
+
+.lesson-nav__item--active .lesson-nav__icon {
+    color: var(--primary-600);
+}
+
+.lesson-nav__item--completed .lesson-nav__icon {
+    color: var(--success);
+}
+
+.lesson-nav__item-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lesson-nav__item-meta {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Curriculum Lesson Card in Course Show (Teacher & Student) */
+.curriculum-lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.curriculum-lesson-card {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: border-color var(--motion-fast), background-color var(--motion-fast);
+}
+
+.curriculum-lesson-card:hover {
+    background-color: var(--surface);
+    border-color: var(--primary-200);
+}
+
+.curriculum-lesson-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.curriculum-lesson-card__title-group {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.curriculum-lesson-card__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.curriculum-lesson-card__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.curriculum-lesson-card__title {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.curriculum-lesson-card__title:hover {
+    color: var(--primary-600);
+}
+
+.curriculum-lesson-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.curriculum-lesson-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+}
+
+.curriculum-lesson-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Lesson Discussions & Forum Section (Section 4.10 AGENTS.md)
+   ========================================================================== */
+
+.lesson-discussions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.lesson-discussions__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.lesson-discussions__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: 640px;
+}
+
+.lesson-discussions__title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.lesson-discussions__icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-50);
+    color: var(--primary-600);
+    flex-shrink: 0;
+}
+
+.lesson-discussions__icon {
+    width: 20px;
+    height: 20px;
+}
+
+.lesson-discussions__title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.lesson-discussions__subtitle {
+    font-size: 13.5px;
+    line-height: 20px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.lesson-discussions__count {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    padding: var(--space-1) var(--space-3);
+}
+
+/* Discussion Composer (New Question/Thread Box) */
+.discussion-composer {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.discussion-composer:focus-within {
+    border-color: var(--primary-200);
+    box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.discussion-composer__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+}
+
+.discussion-composer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.discussion-composer__author {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.discussion-composer__hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.discussion-composer__editor {
+    min-width: 0;
+}
+
+.discussion-composer__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Discussion Feed */
+.discussion-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Discussion Card */
+.discussion-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.discussion-card:hover {
+    border-color: var(--primary-200);
+}
+
+.discussion-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+}
+
+.discussion-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.discussion-card__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.discussion-card__author-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.discussion-card__author-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.discussion-card__timestamp {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.discussion-card__actions {
+    flex-shrink: 0;
+}
+
+.discussion-card__reply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 13px;
+    padding: 6px var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.discussion-card__body {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--text);
+    word-break: break-word;
+}
+
+/* Discussion Replies Tree */
+.discussion-replies {
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+    margin-left: var(--space-3);
+    border-left: 2px solid var(--primary-100);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.discussion-reply-item {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    position: relative;
+    transition: background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.discussion-reply-item--teacher {
+    background-color: var(--primary-50);
+    border-color: var(--primary-200);
+}
+
+.discussion-reply-item:hover {
+    border-color: var(--primary-200);
+}
+
+.discussion-reply-item__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.discussion-reply-item__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.discussion-reply-item__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.discussion-reply-item__name-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.discussion-reply-item__name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.discussion-reply-item__timestamp {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.discussion-reply-item__body {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--text);
+    word-break: break-word;
+}
+
+/* Discussion Inline Reply Form */
+.discussion-reply-form {
+    background-color: var(--canvas);
+    border: 1px dashed var(--primary-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.discussion-reply-form.hidden {
+    display: none !important;
+}
+
+.discussion-reply-form__input-group {
+    width: 100%;
+}
+
+.discussion-reply-form__input {
+    width: 100%;
+    min-height: 42px;
+    background-color: var(--surface);
+}
+
+.discussion-reply-form__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 639.98px) {
+    .lesson-discussions {
+        margin-top: var(--space-6);
+        padding-top: var(--space-6);
+    }
+
+    .discussion-composer {
+        padding: var(--space-4);
+    }
+
+    .discussion-card {
+        padding: var(--space-4);
+    }
+
+    .discussion-replies {
+        padding-left: var(--space-3);
+        margin-left: 0;
+    }
+}

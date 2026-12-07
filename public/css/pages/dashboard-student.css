@@ -1,0 +1,1393 @@
+/* Student Dashboard & Portal Styling (Section 4.2 & 4.8 AGENTS.md) */
+
+/* Continue Learning Hero Banner */
+.continue-learning-banner {
+    padding: var(--space-6) var(--space-8);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--surface) 100%);
+    border: 1px solid var(--primary-200);
+    border-left: 5px solid var(--primary-600);
+    margin-bottom: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.continue-learning-banner:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.continue-learning-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--primary-700);
+    background-color: var(--primary-100);
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.continue-learning-chip__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--primary-600);
+    box-shadow: 0 0 0 2px var(--primary-200);
+    animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.continue-learning-banner__info {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.continue-learning-banner__eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-700);
+}
+
+.continue-learning-banner__title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+}
+
+.continue-learning-banner__meta {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--text-muted);
+}
+
+/* Student Catalog & Course Grids (Section 4.3 & 4.8 AGENTS.md) */
+.student-catalog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+    align-items: stretch;
+}
+
+@media (min-width: 640px) {
+    .student-catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .student-catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}
+
+.student-courses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+    align-items: stretch;
+}
+
+@media (min-width: 768px) {
+    .student-courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}
+
+/* Quick Subject Filter Pills */
+.catalog-subject-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.catalog-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1.5);
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all var(--motion-fast);
+}
+
+.catalog-pill:hover {
+    border-color: var(--primary-300);
+    color: var(--primary-600);
+    background-color: var(--primary-50);
+}
+
+.catalog-pill--active {
+    background-color: var(--primary-600);
+    border-color: var(--primary-600);
+    color: #ffffff !important;
+    box-shadow: var(--shadow-xs);
+}
+
+.catalog-pill--active:hover {
+    background-color: var(--primary-700);
+    border-color: var(--primary-700);
+    color: #ffffff !important;
+}
+
+/* Student Course Card (Precision Symmetrical Component) */
+.student-course-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast);
+}
+
+/* Precision Top Accent Bar by Subject */
+.student-course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--primary-500);
+    transition: height var(--motion-fast);
+}
+
+.student-course-card--mathematics::before {
+    background-color: var(--primary-600);
+}
+
+.student-course-card--physics::before {
+    background-color: var(--info);
+}
+
+.student-course-card--chemistry::before {
+    background-color: var(--warning);
+}
+
+.student-course-card--javanese::before {
+    background-color: var(--success);
+}
+
+.student-course-card:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-3px);
+}
+
+.student-course-card:hover::before {
+    height: 4px;
+}
+
+.student-course-card--mathematics:hover {
+    border-color: var(--primary-300);
+}
+
+.student-course-card--physics:hover {
+    border-color: #7DD3FC;
+}
+
+.student-course-card--chemistry:hover {
+    border-color: #FDE68A;
+}
+
+.student-course-card--javanese:hover {
+    border-color: #6EE7B7;
+}
+
+.student-course-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.student-course-card__title {
+    font-size: 17px;
+    line-height: 25px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: var(--space-2);
+    transition: color var(--motion-fast);
+}
+
+.student-course-card__title:hover {
+    color: var(--primary-600);
+}
+
+.student-course-card__meta {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+}
+
+.student-course-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.student-course-card__badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.student-course-card__title--clamped {
+    min-height: 50px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.student-course-card__desc {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+}
+
+.student-course-card__desc--clamped {
+    min-height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.student-course-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.student-course-card__instructor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2.5);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Agenda & Timeline Cards */
+.student-agenda-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+@media (min-width: 768px) {
+    .student-agenda-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.student-agenda-card:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.student-agenda-card--assignment {
+    border-left: 4px solid var(--primary-600);
+}
+
+.student-agenda-card--quiz {
+    border-left: 4px solid #059669;
+}
+
+.student-agenda-card--completed {
+    border-left: 4px solid var(--success);
+}
+
+.student-agenda-card--overdue {
+    border-left: 4px solid var(--danger);
+}
+
+.student-agenda-card--warning {
+    border-left: 4px solid var(--warning);
+}
+
+.student-agenda-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.student-agenda-card__icon--assignment {
+    background-color: var(--primary-50);
+    color: var(--primary-700);
+}
+
+.student-agenda-card__icon--quiz {
+    background-color: #ECFDF5;
+    color: #047857;
+}
+
+/* Student Monthly Calendar Grid */
+.calendar-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-2);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-2);
+    min-width: 620px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-3);
+    min-width: 620px;
+}
+
+.calendar-day {
+    min-height: 84px;
+    padding: var(--space-2) var(--space-2.5);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all var(--motion-fast);
+    position: relative;
+}
+
+.calendar-day:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-xs);
+}
+
+.calendar-day--outside {
+    background-color: var(--canvas);
+    border-color: #F1F5F9;
+    opacity: 0.55;
+}
+
+.calendar-day--today {
+    border-color: var(--primary-500);
+    background-color: var(--primary-50);
+    box-shadow: 0 0 0 1px var(--primary-500);
+}
+
+.calendar-day__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.calendar-day__number {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.calendar-day--today .calendar-day__number {
+    color: var(--primary-700);
+    font-weight: 800;
+}
+
+.calendar-day__today-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-700);
+    background-color: var(--primary-100);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    line-height: 14px;
+}
+
+.calendar-day__events {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: var(--space-1.5);
+}
+
+.calendar-event-pill {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 15px;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    display: block;
+    transition: opacity var(--motion-fast), transform var(--motion-fast);
+}
+
+.calendar-event-pill:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.calendar-event-pill--assignment {
+    background-color: var(--primary-100);
+    border: 1px solid var(--primary-200);
+    color: var(--primary-800);
+}
+
+.calendar-event-pill--quiz {
+    background-color: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+}
+
+/* Calendar Filter Segment Tabs */
+.calendar-filter-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background-color: var(--canvas);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.calendar-filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1.5);
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all var(--motion-fast);
+    line-height: 18px;
+}
+
+.calendar-filter-tab:hover {
+    color: var(--text);
+    background-color: var(--surface);
+}
+
+.calendar-filter-tab--active {
+    background-color: var(--surface);
+    color: var(--primary-700);
+    font-weight: 700;
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--primary-200);
+}
+
+/* Agenda Card Date Badge */
+.calendar-date-badge {
+    width: 58px;
+    height: 62px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-xs);
+    text-align: center;
+}
+
+.calendar-date-badge__month {
+    background-color: var(--primary-600);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 0;
+    line-height: 1;
+}
+
+.calendar-date-badge--quiz .calendar-date-badge__month {
+    background-color: #059669;
+}
+
+.calendar-date-badge__day {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    background-color: var(--surface);
+}
+
+.student-agenda-card__date-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background-color: var(--canvas);
+    text-align: center;
+}
+
+.student-agenda-card__date-day {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+}
+
+.student-agenda-card__date-month {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-700);
+    margin-top: 2px;
+}
+
+/* Certificate Grid & Preview Cards (Section 4.8 AGENTS.md) */
+.certificate-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+    .certificate-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.certificate-preview-card {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-xs);
+    transition: all var(--motion-fast);
+}
+
+.certificate-preview-card--eligible {
+    border-color: var(--primary-200);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--primary-50) 100%);
+}
+
+.certificate-preview-card--eligible:hover {
+    border-color: var(--primary-400);
+    box-shadow: var(--shadow-md);
+}
+
+.certificate-preview-card--locked {
+    border-color: var(--border);
+    background-color: var(--surface);
+}
+
+.certificate-preview-card__progress-box {
+    background-color: var(--canvas);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    margin-bottom: var(--space-4);
+}
+
+.certificate-lock-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background-color: var(--warning-soft);
+    border: 1px solid #FDE68A;
+    color: #92400E;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 500;
+}
+
+.certificate-lock-notice__icon {
+    width: 16px;
+    height: 16px;
+    color: var(--warning);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Formula & Cheatsheet Quick Cards */
+.resource-cheat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.resource-cheat-card:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.resource-cheat-card__formula-box {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    overflow-x: auto;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--text);
+}
+
+.resource-cheat-card__javanese-box {
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    text-align: center;
+    margin: var(--space-3) 0;
+}
+
+/* Student Course Progression Item (Section 4.8 AGENTS.md) */
+.student-course-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--space-4);
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.student-course-item:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.student-course-item--mathematics {
+    border-left: 4px solid var(--primary-600);
+}
+
+.student-course-item--physics {
+    border-left: 4px solid var(--info);
+}
+
+.student-course-item--chemistry {
+    border-left: 4px solid var(--warning);
+}
+
+.student-course-item--javanese {
+    border-left: 4px solid var(--success);
+}
+
+.student-course-item__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.student-course-item__title-group {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.student-course-item__badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.student-course-item__title {
+    font-size: 17px;
+    line-height: 25px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 var(--space-2);
+    min-height: 50px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color var(--motion-fast);
+}
+
+.student-course-item__title a:hover {
+    color: var(--primary-600);
+}
+
+.student-course-item__meta {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.student-course-item__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.student-course-item__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+}
+
+.student-course-item__bottom-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 38px;
+}
+
+@media (max-width: 479.98px) {
+    .student-course-item__bottom-row {
+        flex-wrap: wrap;
+    }
+}
+
+.student-course-item__instructor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+}
+
+/* Quick Study Tools & Dashboard Grids */
+.student-dashboard-section {
+    margin-bottom: var(--space-8);
+}
+
+.student-dashboard-section:last-child {
+    margin-bottom: var(--space-4);
+}
+
+.student-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+}
+
+.student-section-header__eyebrow {
+    display: block;
+    font-size: 11.5px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-700);
+    margin-bottom: var(--space-1);
+}
+
+.student-section-header__title {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.student-section-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.student-dashboard-courses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .student-dashboard-courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-dashboard-courses-grid--single {
+        grid-template-columns: 1fr;
+    }
+
+    .student-dashboard-courses-grid--single .student-course-item__title {
+        min-height: auto;
+    }
+}
+
+.student-course-item__desc {
+    font-size: 13.5px;
+    line-height: 21px;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-4);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.student-course-item__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.student-dashboard-split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .student-dashboard-split-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.student-dashboard-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.student-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.student-panel-header__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.student-panel-header__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-600);
+    flex-shrink: 0;
+}
+
+.student-panel-header__count {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.student-panel-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-4);
+    color: var(--text-muted);
+}
+
+.student-panel-empty__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--success-soft);
+    color: var(--success);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-panel-empty__icon--neutral {
+    background-color: var(--canvas);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+.student-panel-empty__text {
+    font-size: 13.5px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 320px;
+}
+
+.student-panel-footer {
+    padding-top: var(--space-4);
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-panel-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13.5px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--primary-600);
+    text-decoration: none;
+    transition: color var(--motion-fast), gap var(--motion-fast);
+}
+
+.student-panel-footer__link:hover {
+    color: var(--primary-700);
+    gap: var(--space-3);
+}
+
+.student-quick-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: stretch;
+}
+
+@media (min-width: 768px) {
+    .student-quick-tools-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}
+
+/* Precision Quick Feature Card */
+.student-quick-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 196px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast);
+    margin-bottom: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .student-quick-card {
+        margin-bottom: 0;
+    }
+}
+
+/* Top Accent Bar (Exact 3px line for Visual Precision) */
+.student-quick-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transition: height var(--motion-fast);
+}
+
+.student-quick-card--primary::before {
+    background-color: var(--primary-600);
+}
+
+.student-quick-card--info::before {
+    background-color: var(--info);
+}
+
+.student-quick-card--success::before {
+    background-color: var(--success);
+}
+
+.student-quick-card:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-3px);
+}
+
+.student-quick-card:hover::before {
+    height: 4px;
+}
+
+.student-quick-card--primary:hover {
+    border-color: var(--primary-300);
+}
+
+.student-quick-card--info:hover {
+    border-color: #7DD3FC;
+}
+
+.student-quick-card--success:hover {
+    border-color: #6EE7B7;
+}
+
+/* Card Header (Icon & Badge) */
+.student-quick-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.student-quick-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform var(--motion-fast);
+}
+
+.student-quick-card:hover .student-quick-card__icon {
+    transform: scale(1.06);
+}
+
+.student-quick-card__icon--primary {
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    color: var(--primary-600);
+}
+
+.student-quick-card__icon--info {
+    background-color: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    color: var(--info);
+}
+
+.student-quick-card__icon--success {
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: var(--success);
+}
+
+.student-quick-card__badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    line-height: 1.4;
+}
+
+.student-quick-card__badge--primary {
+    background-color: var(--primary-50);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-200);
+}
+
+.student-quick-card__badge--info {
+    background-color: #F0F9FF;
+    color: #0369A1;
+    border: 1px solid #BAE6FD;
+}
+
+.student-quick-card__badge--success {
+    background-color: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+
+/* Card Body */
+.student-quick-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-5);
+}
+
+.student-quick-card__title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 var(--space-1.5) 0;
+    transition: color var(--motion-fast);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.student-quick-card:hover .student-quick-card__title {
+    color: var(--primary-600);
+}
+
+.student-quick-card__desc {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+    margin: 0;
+    min-height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Card Footer */
+.student-quick-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-top: var(--space-3.5);
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.student-quick-card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.student-quick-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1.5);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary-600);
+    transition: gap var(--motion-fast), color var(--motion-fast);
+}
+
+.student-quick-card:hover .student-quick-card__action {
+    color: var(--primary-700);
+    gap: var(--space-2);
+}
+
+/* Backward compatibility for student-quick-tool */
+.student-quick-tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.student-quick-tool {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3.5);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    transition: all var(--motion-fast);
+    margin-bottom: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .student-quick-tool {
+        margin-bottom: 0;
+    }
+}
+
+.student-quick-tool:hover {
+    background-color: var(--surface);
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.student-quick-tool__content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3.5);
+    min-width: 0;
+    flex: 1;
+}
+
+.student-quick-tool__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-600);
+    flex-shrink: 0;
+}
+
+.student-quick-tool__label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.student-quick-tool__desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.student-quick-tool__arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform var(--motion-fast), color var(--motion-fast);
+}
+
+.student-quick-tool:hover .student-quick-tool__arrow {
+    color: var(--primary-600);
+    transform: translateX(3px);
+}
+
+/* Agenda Panel Groups */
+.agenda-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.agenda-section:not(:last-child) {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-4);
+}
+
+.agenda-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}

@@ -1,0 +1,47 @@
+/* Javanese Script Unicode & Unggah-Ungguh Styling (Section 4.2 & 13D AGENTS.md) */
+.learning-javanese {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    border: 1px solid var(--primary-200);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.learning-javanese__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.learning-javanese__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.learning-javanese__script {
+    font-family: var(--font-javanese);
+    font-size: 24px;
+    line-height: 2.1;
+    color: var(--text);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--primary-50);
+    word-break: break-word;
+}
+
+.learning-javanese__latin {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--text);
+}
+
+.learning-javanese__meaning {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-muted);
+}
+

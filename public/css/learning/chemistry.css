@@ -1,0 +1,18 @@
+/* Chemistry Reactions & Stoichiometry Styling (Section 13C AGENTS.md) */
+.learning-formula--chemistry {
+    border-left: 4px solid var(--info);
+    background-color: var(--info-soft);
+}
+
+.chemistry-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--info-soft);
+    border: 1px solid var(--primary-200);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--info);
+}
+
